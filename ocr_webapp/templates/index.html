@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCR por bloques para PDF</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>OCR por bloques</h1>
+        <p>
+          Sube tu PDF y lo dividiremos en bloques de máximo 50 páginas. Cada bloque
+          pasa por OCR, validamos que tenga texto y luego reunimos el resultado para
+          descargarlo con el sufijo <strong>_ocr</strong>.
+        </p>
+        <form class="upload" method="post" action="/process" enctype="multipart/form-data">
+          <label class="file-input">
+            <input type="file" name="file" accept="application/pdf" required />
+            <span>Seleccionar PDF</span>
+          </label>
+          <button type="submit">Procesar PDF</button>
+        </form>
+        <div class="notes">
+          <h2>Requisitos</h2>
+          <ul>
+            <li>El OCR se realiza con <code>ocrmypdf</code> y requiere Tesseract instalado.</li>
+            <li>Se valida que cada página tenga texto OCR antes de unir el resultado.</li>
+            <li>El archivo final mantiene el nombre original con <code>_ocr</code>.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
